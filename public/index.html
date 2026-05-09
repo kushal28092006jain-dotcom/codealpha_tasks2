@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Social Media</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="view hidden">
+            <div class="auth-card">
+                <h1 class="logo">Nexus</h1>
+                <p class="tagline">Connect with the world.</p>
+                <div class="tabs">
+                    <button id="login-tab" class="active">Login</button>
+                    <button id="register-tab">Register</button>
+                </div>
+                <form id="auth-form">
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit" id="auth-btn">Login</button>
+                </form>
+                <p id="auth-error" class="error"></p>
+            </div>
+        </div>
+
+        <!-- Main View -->
+        <div id="main-view" class="view hidden">
+            <nav>
+                <div class="nav-content">
+                    <h1 class="logo clickable" onclick="app.showFeed()">Nexus</h1>
+                    <div class="nav-actions">
+                        <button id="profile-btn" class="nav-icon-btn">
+                            <span id="nav-username">Profile</span>
+                        </button>
+                        <button id="logout-btn" class="nav-icon-btn">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <main>
+                <!-- Feed Section -->
+                <section id="feed-section" class="section">
+                    <div class="create-post">
+                        <textarea id="post-content" placeholder="What's on your mind?"></textarea>
+                        <button id="submit-post">Post</button>
+                    </div>
+                    <div id="posts-container">
+                        <!-- Posts will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile-section" class="section hidden">
+                    <div class="profile-header">
+                        <div class="profile-info">
+                            <h2 id="profile-username">Username</h2>
+                            <p id="profile-bio"></p>
+                            <div class="stats">
+                                <span><strong id="followers-count">0</strong> Followers</span>
+                                <span><strong id="following-count">0</strong> Following</span>
+                            </div>
+                        </div>
+                        <button id="follow-btn" class="btn-primary">Follow</button>
+                    </div>
+                    <h3>Posts</h3>
+                    <div id="profile-posts"></div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Modal for comments -->
+        <div id="comments-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Comments</h2>
+                <div id="modal-comments-list"></div>
+                <div class="add-comment">
+                    <input type="text" id="comment-input" placeholder="Add a comment...">
+                    <button id="submit-comment">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
